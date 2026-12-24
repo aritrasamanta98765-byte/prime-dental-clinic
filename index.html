@@ -1,15 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prime Dental Clinic | Dr. Sumana Maity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     /* Basic Reset & Smooth Scroll */
     * {
@@ -21,25 +18,30 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
       background-color: #eef7f6;
       color: #1e293b;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     /* Sticky Header: Light blue with both sides deeper blue fading to ultra-light blue in the center */
     header {
       position: fixed;
       top: 0;
+      left: 0;
       width: 100%;
-      background: linear-gradient(90deg,
-          rgba(147, 197, 253, 0.96) 0%,
-          rgba(219, 234, 254, 0.96) 24%,
-          rgba(240, 249, 255, 0.97) 50%,
-          rgba(219, 234, 254, 0.96) 76%,
-          rgba(147, 197, 253, 0.96) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(147, 197, 253, 0.96) 0%,
+        rgba(219, 234, 254, 0.96) 24%,
+        rgba(240, 249, 255, 0.97) 50%,
+        rgba(219, 234, 254, 0.96) 76%,
+        rgba(147, 197, 253, 0.96) 100%
+      );
       backdrop-filter: blur(10px);
       box-shadow: 0 4px 18px rgba(30, 64, 175, 0.1);
       border-bottom: 1px solid rgba(59, 130, 246, 0.18);
@@ -54,7 +56,7 @@
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
       padding: 2px 6px;
       border-radius: 10px;
@@ -67,8 +69,8 @@
     }
 
     .logo-img {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       object-fit: cover;
       background: #ffffff;
@@ -89,7 +91,6 @@
       line-height: 1;
     }
 
-    /* Non-overlapping layout for "Prime" + clean tooth & white arrow with orange border */
     .prime-top-row {
       position: relative;
       display: inline-flex;
@@ -103,7 +104,7 @@
       position: relative;
       display: inline-flex;
       align-items: baseline;
-      font-size: 1.82rem;
+      font-size: 1.8rem;
       font-weight: 900;
       letter-spacing: -0.6px;
       line-height: 1;
@@ -130,7 +131,6 @@
       z-index: 3;
     }
 
-    /* Exact match to logo_2.png smile curve with pointed ends from 'P' to 'e' */
     .prime-smile-svg {
       position: absolute;
       left: 0;
@@ -142,7 +142,6 @@
       z-index: 2;
     }
 
-    /* Custom Stylish "dental care" */
     .dental-care-stylish {
       display: inline-flex;
       align-items: center;
@@ -172,13 +171,14 @@
       display: none;
       background: #ffffff;
       color: #0f172a;
-      border: 1.5px solid #93c5fd;
-      border-radius: 8px;
-      padding: 7px 12px;
+      border: 1.5px solid #60a5fa;
+      border-radius: 9px;
+      padding: 8px 13px;
       font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
       line-height: 1;
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.12);
     }
 
     nav ul {
@@ -216,10 +216,11 @@
 
     /* Hero Section (Home Slider) */
     #home {
-      margin-top: 78px;
+      margin-top: 76px;
       position: relative;
-      height: 85vh;
-      min-height: 500px;
+      height: 82vh;
+      min-height: 460px;
+      max-height: 680px;
       overflow: hidden;
     }
 
@@ -233,6 +234,7 @@
       padding: 0 8%;
       background-size: cover;
       background-position: center;
+      background-repeat: no-repeat;
     }
 
     .slide.active {
@@ -243,7 +245,7 @@
     .slide-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to right, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.28));
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.3));
     }
 
     .slide-content {
@@ -255,14 +257,14 @@
 
     .slide-content h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3rem;
+      font-size: clamp(1.85rem, 4vw, 3rem);
       line-height: 1.18;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .slide-content p {
-      font-size: 1.1rem;
-      margin-bottom: 24px;
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      margin-bottom: 22px;
       color: #e2e8f0;
     }
 
@@ -270,10 +272,11 @@
       display: inline-block;
       background: #0d9488;
       color: #fff;
-      padding: 12px 26px;
-      border-radius: 6px;
+      padding: 11px 24px;
+      border-radius: 7px;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.95rem;
       transition: 0.3s;
     }
 
@@ -283,7 +286,7 @@
 
     .slider-dots {
       position: absolute;
-      bottom: 25px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
@@ -292,8 +295,8 @@
     }
 
     .dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.55);
       cursor: pointer;
@@ -307,13 +310,13 @@
 
     /* Common Section Styling */
     section {
-      padding: 80px 8%;
+      padding: 72px 7%;
       scroll-margin-top: 74px;
     }
 
     .section-title {
       text-align: center;
-      margin-bottom: 46px;
+      margin-bottom: 42px;
     }
 
     .section-title h2 {
@@ -322,12 +325,11 @@
       margin-bottom: 10px;
     }
 
-    /* Stylish Section Headings */
     .stylish-section-heading {
       font-family: 'Playfair Display', Georgia, serif !important;
       font-style: italic;
       font-weight: 800 !important;
-      font-size: 2.55rem !important;
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem) !important;
       letter-spacing: -0.3px;
       color: #0f172a !important;
       position: relative;
@@ -348,41 +350,42 @@
       color: #475569;
       max-width: 620px;
       margin: 12px auto 0;
+      font-size: 0.96rem;
     }
 
-    /* Services Section - Soft Mint Background with Slightly Larger Thumbnails & Cards */
+    /* Services Section */
     #services {
       background: #e6f4f2;
     }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
     }
 
     .service-card {
       background: #f8fcfb;
-      padding: 20px;
+      padding: 18px;
       border-radius: 14px;
       box-shadow: 0 5px 16px rgba(13, 148, 136, 0.09);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       border-left: 5px solid #0d9488;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       cursor: pointer;
     }
 
     .service-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow: 0 12px 26px rgba(13, 148, 136, 0.16);
       border-left-color: #ea580c;
     }
 
     .service-thumb {
-      width: 92px;
-      height: 92px;
+      width: 86px;
+      height: 86px;
       flex-shrink: 0;
       border-radius: 12px;
       object-fit: cover;
@@ -392,22 +395,22 @@
     }
 
     .service-info h3 {
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       color: #0f172a;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       line-height: 1.25;
     }
 
     .service-info p {
       color: #475569;
-      font-size: 0.91rem;
-      line-height: 1.42;
+      font-size: 0.89rem;
+      line-height: 1.4;
     }
 
     .service-book-tag {
       display: inline-block;
-      margin-top: 7px;
+      margin-top: 6px;
       font-size: 0.78rem;
       font-weight: 800;
       color: #0f766e;
@@ -417,23 +420,22 @@
       color: #ea580c;
     }
 
-    /* About / Doctor Section - Soft Light Blue Tint */
+    /* About / Doctor Section */
     #about {
       background: linear-gradient(180deg, #e7f2fc 0%, #f1f8fe 100%);
     }
 
     .about-container {
       display: grid;
-      grid-template-columns: minmax(260px, 360px) 1fr;
-      gap: 44px;
+      grid-template-columns: minmax(250px, 340px) 1fr;
+      gap: 40px;
       align-items: center;
       justify-content: center;
     }
 
-    /* Compact, full uncropped doctor photo box */
     .about-img {
       width: 100%;
-      max-width: 340px;
+      max-width: 330px;
       margin: 0 auto;
       background: #ffffff;
       padding: 8px;
@@ -456,17 +458,16 @@
       background: #e0f2fe;
       color: #0369a1;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 5px 12px;
       border-radius: 20px;
       border: 1px solid #bae6fd;
       margin-bottom: 14px;
     }
 
-    /* Stylish Doctor Name */
     .doctor-name-stylish {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.35rem;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
       font-weight: 800;
       font-style: italic;
       color: #0f172a;
@@ -483,7 +484,7 @@
       font-weight: 700;
       margin-top: 8px;
       margin-bottom: 12px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .about-text ul {
@@ -493,7 +494,7 @@
     }
 
     .about-text ul li {
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     /* Clinic Location & Opening Hours (#location) */
@@ -504,7 +505,7 @@
     .location-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      gap: 26px;
       align-items: stretch;
     }
 
@@ -513,7 +514,7 @@
       border: 1px solid #bae6fd;
       border-left: 6px solid #f26716;
       border-radius: 18px;
-      padding: 26px 28px;
+      padding: 24px;
       box-shadow: 0 10px 24px rgba(14, 116, 144, 0.08);
       display: flex;
       flex-direction: column;
@@ -535,7 +536,7 @@
       gap: 8px;
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #0f172a;
     }
@@ -554,12 +555,12 @@
     }
 
     .address-main {
-      font-size: 1.12rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.52;
+      line-height: 1.5;
       margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px dashed #93c5fd;
@@ -569,23 +570,23 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .addr-chip {
       background: #ffffff;
       color: #0369a1;
       border: 1px solid #bae6fd;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
     }
 
     .location-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-map {
@@ -595,9 +596,9 @@
       background: #0d9488;
       color: #ffffff !important;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 9px;
       transition: background 0.25s ease, transform 0.2s ease;
     }
@@ -614,9 +615,9 @@
       background: #ffffff;
       color: #0f172a;
       border: 1px solid #93c5fd;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 9px;
       cursor: pointer;
       transition: background 0.25s ease, border-color 0.25s ease;
@@ -632,7 +633,7 @@
       border: 1px solid #99f6e4;
       border-top: 5px solid #0d9488;
       border-radius: 18px;
-      padding: 26px 26px;
+      padding: 24px;
       box-shadow: 0 10px 24px rgba(13, 148, 136, 0.08);
       display: flex;
       flex-direction: column;
@@ -650,7 +651,7 @@
     .hours-title {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #0f172a;
     }
@@ -659,7 +660,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
@@ -680,14 +681,14 @@
     .hours-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .hour-row {
       background: #ffffff;
       border: 1px solid #ccfbf1;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -697,13 +698,13 @@
     .hour-day {
       font-weight: 800;
       color: #0f172a;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .hour-slots {
       text-align: right;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #0f766e;
       line-height: 1.35;
     }
@@ -736,20 +737,20 @@
       background: #ffedd5;
     }
 
-    /* Reviews Section - Light Background + Light Pastel Review Boxes */
+    /* Reviews Section */
     #reviews {
       background: linear-gradient(180deg, #eef4fa 0%, #f7faff 100%);
     }
 
     .reviews-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
 
     .review-card {
       background-color: #f3f9ff;
-      padding: 22px 22px;
+      padding: 20px;
       border-radius: 16px;
       border: 1px solid #d5e7fa;
       border-top: 4px solid #0d9488;
@@ -786,7 +787,7 @@
     .review-quote-stylish {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #1e293b;
       line-height: 1.5;
@@ -797,7 +798,7 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: #0f766e;
       display: flex;
       align-items: center;
@@ -806,17 +807,9 @@
       padding-top: 10px;
     }
 
-    .review-card:nth-child(2) .review-author-stylish {
-      color: #c2410c;
-    }
-
-    .review-card:nth-child(3) .review-author-stylish {
-      color: #047857;
-    }
-
-    .review-card:nth-child(4) .review-author-stylish {
-      color: #6d28d9;
-    }
+    .review-card:nth-child(2) .review-author-stylish { color: #c2410c; }
+    .review-card:nth-child(3) .review-author-stylish { color: #047857; }
+    .review-card:nth-child(4) .review-author-stylish { color: #6d28d9; }
 
     .review-stars {
       color: #f59e0b;
@@ -825,7 +818,7 @@
     }
 
     .many-more-note {
-      margin-top: 28px;
+      margin-top: 26px;
       text-align: center;
     }
 
@@ -841,11 +834,11 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       box-shadow: 0 6px 16px rgba(2, 132, 199, 0.07);
     }
 
-    /* Book Appointment (#appointment) - Softer Dark Slate/Twilight + Light Boxes Inside */
+    /* Book Appointment (#appointment) */
     #appointment {
       background: linear-gradient(155deg, #1e293b 0%, #273549 55%, #1d3237 100%);
       color: #f8fafc;
@@ -863,18 +856,17 @@
     .appointment-grid {
       display: grid;
       grid-template-columns: 0.88fr 1.12fr;
-      gap: 32px;
+      gap: 28px;
       align-items: start;
     }
 
-    /* Light Slot Booking Box on Softer Dark Background */
     .appointment-info-box {
       background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 100%);
       color: #1e293b;
       border: 1px solid #ddd6fe;
       border-top: 5px solid #7c3aed;
       border-radius: 18px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.35);
     }
 
@@ -882,13 +874,13 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       color: #0f172a;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       margin-bottom: 10px;
     }
 
     .appointment-info-box p {
       color: #475569;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       margin-bottom: 16px;
     }
 
@@ -907,16 +899,10 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.88rem;
-      padding: 10px 15px;
+      font-size: 0.86rem;
+      padding: 10px 14px;
       border-radius: 10px;
       box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .quick-call-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.04);
     }
 
     .quick-wa-btn {
@@ -927,16 +913,10 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.88rem;
-      padding: 10px 15px;
+      font-size: 0.86rem;
+      padding: 10px 14px;
       border-radius: 10px;
       box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .quick-wa-btn:hover {
-      background: #15803d;
-      transform: translateY(-1px);
     }
 
     .slot-label {
@@ -958,7 +938,7 @@
       color: #9a3412;
       border: 1px solid #fed7aa;
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 7px 12px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
@@ -982,11 +962,10 @@
       border-left: 3px solid #0d9488;
     }
 
-    /* Light Appointment Form Box on Softer Dark Background */
     .appointment-card {
       background: linear-gradient(160deg, #ffffff 0%, #fffaf5 100%);
       color: #1e293b;
-      padding: 28px;
+      padding: 24px;
       border-radius: 18px;
       border: 1px solid #fed7aa;
       border-top: 5px solid #ea580c;
@@ -997,8 +976,8 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       color: #0f172a;
-      font-size: 1.35rem;
-      margin-bottom: 18px;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
     }
 
     .form-row-2 {
@@ -1009,7 +988,7 @@
 
     .form-row-3 {
       display: grid;
-      grid-template-columns: 0.7fr 1fr 1.3fr;
+      grid-template-columns: 0.75fr 1fr 1.25fr;
       gap: 14px;
     }
 
@@ -1043,13 +1022,12 @@
     .appointment-card select,
     .appointment-card textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       background: #f8fafc;
       color: #0f172a;
-      font-size: 0.93rem;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.92rem;
     }
 
     .appointment-card input:focus,
@@ -1070,23 +1048,17 @@
       cursor: pointer;
       font-weight: 800;
       width: 100%;
-      font-size: 1rem;
+      font-size: 0.98rem;
       box-shadow: 0 6px 16px rgba(13, 148, 136, 0.24);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .appointment-card button[type="submit"]:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.04);
     }
 
     /* Premium Appointment Copy / PDF Slip Wrapper */
     .slip-wrapper {
-      margin-top: 34px;
+      margin-top: 32px;
       background: linear-gradient(155deg, #ffffff 0%, #f0f9ff 55%, #fffaf3 100%);
       color: #0f172a;
       border-radius: 22px;
-      padding: 28px;
+      padding: 24px;
       border: 2px solid #93c5fd;
       box-shadow: 0 20px 44px rgba(2, 6, 23, 0.42);
     }
@@ -1097,21 +1069,21 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
       border-bottom: 1.5px dashed #cbd5e1;
     }
 
     .slip-ready-title {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 1.4rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: #0f172a;
     }
 
     .slip-ready-sub {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #475569;
     }
 
@@ -1128,18 +1100,11 @@
       background: linear-gradient(90deg, #ea580c, #d97706);
       color: #ffffff;
       border: none;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-download-pdf:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.04);
     }
 
     .btn-slip-whatsapp {
@@ -1149,16 +1114,10 @@
       background: #16a34a;
       color: #ffffff;
       text-decoration: none;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 0.88rem;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24);
-      transition: background 0.2s ease;
-    }
-
-    .btn-slip-whatsapp:hover {
-      background: #15803d;
+      font-size: 0.86rem;
     }
 
     .btn-new-booking {
@@ -1168,25 +1127,18 @@
       background: #ffffff;
       color: #0f172a;
       border: 1.5px solid #94a3b8;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .btn-new-booking:hover {
-      background: #e2e8f0;
-    }
-
-    /* Printable Premium Appointment Copy Sheet */
     .premium-slip-sheet {
       background: #ffffff;
       border: 2px solid #0f766e;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -1194,24 +1146,24 @@
     .slip-banner {
       background: linear-gradient(90deg, #0f172a 0%, #0f766e 65%, #115e59 100%);
       color: #ffffff;
-      padding: 18px 24px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       border-bottom: 4px solid #f26716;
     }
 
     .slip-brand-box {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .slip-logo-img {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       object-fit: cover;
       background: #ffffff;
@@ -1220,15 +1172,15 @@
     }
 
     .slip-logo-fallback {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: #ffffff;
       border: 2.5px solid #f26716;
       color: #f26716;
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 800;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       display: none;
       align-items: center;
       justify-content: center;
@@ -1238,16 +1190,15 @@
     .slip-clinic-name {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 1.5rem;
+      font-size: 1.42rem;
       font-weight: 800;
-      letter-spacing: -0.2px;
       line-height: 1.15;
     }
 
     .slip-clinic-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #ccfbf1;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .slip-meta-right {
@@ -1258,30 +1209,30 @@
       display: inline-block;
       background: #fff7ed;
       color: #c2410c;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .slip-id-text {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #f8fafc;
     }
 
     .slip-body {
-      padding: 20px 24px;
+      padding: 18px 22px;
     }
 
     .slip-doc-loc-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .slip-info-panel {
@@ -1289,7 +1240,7 @@
       border: 1px solid #cbd5e1;
       border-left: 4px solid #0d9488;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
     }
 
     .slip-info-panel.loc-panel {
@@ -1311,7 +1262,7 @@
     }
 
     .slip-panel-value {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #0f172a;
       line-height: 1.4;
@@ -1321,8 +1272,8 @@
       background: linear-gradient(90deg, #ecfdf5 0%, #f0fdf4 100%);
       border: 1.5px solid #6ee7b7;
       border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1333,14 +1284,14 @@
     .callback-status-pill {
       background: #059669;
       color: #ffffff;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
     .callback-desc {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #065f46;
     }
@@ -1348,7 +1299,7 @@
     .slip-details-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .slip-details-table th,
@@ -1356,7 +1307,7 @@
       border: 1px solid #cbd5e1;
       padding: 8px 12px;
       text-align: left;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.35;
       vertical-align: top;
     }
@@ -1380,46 +1331,46 @@
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       margin-top: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-top: 10px;
       border-top: 1px dashed #cbd5e1;
     }
 
     .slip-patient-note {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #475569;
       max-width: 62%;
     }
 
     .slip-doctor-sign {
       text-align: right;
-      min-width: 190px;
+      min-width: 180px;
     }
 
     .slip-sign-line {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: #0f172a;
       border-top: 1.5px solid #334155;
       padding-top: 4px;
     }
 
     .slip-sign-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #0f766e;
     }
 
     .slip-footer-note {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #475569;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
-      padding-top: 10px;
+      padding-top: 8px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -1430,7 +1381,7 @@
     footer {
       background: #020617;
       color: #cbd5e1;
-      padding: 28px 8%;
+      padding: 26px 7%;
       font-size: 0.88rem;
     }
 
@@ -1447,7 +1398,7 @@
     .footer-brand {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: #ffffff;
     }
@@ -1471,9 +1422,7 @@
     }
 
     @media print {
-
-      html,
-      body {
+      html, body {
         width: 100% !important;
         height: auto !important;
         margin: 0 !important;
@@ -1482,15 +1431,8 @@
         overflow: visible !important;
       }
 
-      header,
-      #home,
-      #services,
-      #about,
-      #location,
-      #reviews,
-      footer,
-      #appointment>.section-title,
-      #appointment>.appointment-grid,
+      header, #home, #services, #about, #location, #reviews, footer,
+      #appointment > .section-title, #appointment > .appointment-grid,
       .slip-top-toolbar {
         display: none !important;
       }
@@ -1521,62 +1463,42 @@
         width: 100% !important;
         border: 1.5px solid #0f766e !important;
         border-radius: 12px !important;
-        box-shadow: none !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
 
-      .slip-banner {
-        padding: 13px 18px !important;
+      .slip-banner, .slip-info-panel, .slip-callback-banner, .slip-details-table th {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-      }
-
-      .slip-body {
-        padding: 13px 18px !important;
-      }
-
-      .slip-doc-loc-grid {
-        grid-template-columns: 1fr 1fr !important;
-        gap: 10px !important;
-        margin-bottom: 10px !important;
-      }
-
-      .slip-info-panel {
-        padding: 8px 12px !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .slip-callback-banner {
-        padding: 8px 12px !important;
-        margin-bottom: 10px !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .slip-details-table th,
-      .slip-details-table td {
-        padding: 6px 10px !important;
-        font-size: 0.81rem !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .slip-sign-row {
-        margin-top: 6px !important;
-        margin-bottom: 8px !important;
-        padding-top: 8px !important;
-      }
-
-      .slip-footer-note {
-        padding-top: 8px !important;
-        font-size: 0.75rem !important;
       }
     }
 
-    /* Mobile Responsive */
-    @media (max-width: 860px) {
+    /* Tablet Responsive (769px to 1024px) */
+    @media (max-width: 1024px) and (min-width: 769px) {
+      header {
+        padding: 10px 3.5%;
+      }
+      nav ul {
+        gap: 12px;
+      }
+      nav ul li a {
+        font-size: 0.86rem;
+      }
+      section {
+        padding: 64px 5%;
+      }
+      .about-container {
+        grid-template-columns: 280px 1fr;
+        gap: 28px;
+      }
+      .location-layout,
+      .appointment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile & Small Screens (up to 768px) */
+    @media (max-width: 768px) {
       .nav-toggle {
         display: inline-flex;
         align-items: center;
@@ -1585,14 +1507,46 @@
 
       header {
         flex-wrap: wrap;
-        gap: 8px;
+        padding: 8px 4%;
+        gap: 6px;
+      }
+
+      .logo-img {
+        width: 42px;
+        height: 42px;
+      }
+
+      .prime-top-row {
+        padding-top: 8px;
+        padding-right: 20px;
+        padding-bottom: 12px;
+      }
+
+      .prime-emblem-word {
+        font-size: 1.35rem;
+      }
+
+      .prime-tooth-arrow-svg {
+        width: 38px;
+        height: 35px;
+      }
+
+      .prime-smile-svg {
+        width: 76px;
+        height: 14px;
+      }
+
+      .dental-care-stylish {
+        font-size: 0.58rem;
+        letter-spacing: 1.5px;
+        padding: 2px 6px;
       }
 
       nav {
         width: 100%;
         display: none;
-        padding-top: 8px;
-        border-top: 1px solid rgba(59, 130, 246, 0.2);
+        padding: 8px 0 4px;
+        border-top: 1px solid rgba(59, 130, 246, 0.22);
       }
 
       nav.open {
@@ -1601,49 +1555,54 @@
 
       nav ul {
         flex-direction: column;
-        gap: 10px;
+        gap: 6px;
         align-items: stretch;
       }
 
       nav ul li a {
         display: block;
-        padding: 6px 10px;
+        padding: 8px 12px;
         border-radius: 8px;
+        font-size: 0.92rem;
       }
 
       .btn-header {
         text-align: center;
+        margin-top: 4px;
       }
-    }
 
-    @media (max-width: 768px) {
       #home {
-        margin-top: 76px;
+        margin-top: 62px;
+        height: 58vh;
+        min-height: 360px;
+        max-height: 480px;
       }
 
-      .prime-emblem-word {
-        font-size: 1.55rem;
+      .slide {
+        padding: 0 6%;
       }
 
-      .prime-smile-svg {
-        width: 86px;
+      section {
+        padding: 52px 5%;
       }
 
-      .slide-content h1 {
-        font-size: 2rem;
+      .section-title {
+        margin-bottom: 28px;
       }
 
-      .stylish-section-heading {
-        font-size: 2rem !important;
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .service-card {
+        padding: 14px;
+        gap: 14px;
       }
 
       .service-thumb {
-        width: 78px;
-        height: 78px;
-      }
-
-      .doctor-name-stylish {
-        font-size: 1.9rem;
+        width: 74px;
+        height: 74px;
       }
 
       .about-container,
@@ -1653,6 +1612,19 @@
       .form-row-3,
       .slip-doc-loc-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .about-img {
+        max-width: 240px;
+      }
+
+      .location-card,
+      .hours-card,
+      .appointment-info-box,
+      .appointment-card,
+      .slip-wrapper {
+        padding: 18px;
       }
 
       .slip-meta-right,
@@ -1664,10 +1636,6 @@
         max-width: 100%;
       }
 
-      .about-img {
-        max-width: 280px;
-      }
-
       .slip-details-table,
       .slip-details-table tbody,
       .slip-details-table tr,
@@ -1676,10 +1644,13 @@
         display: block;
         width: 100%;
       }
+
+      footer {
+        padding: 22px 5%;
+      }
     }
   </style>
 </head>
-
 <body>
 
   <!-- Header Navigation -->
@@ -1692,19 +1663,16 @@
             <span class="prime-prim">Prim</span><span class="prime-e">e</span>
           </span>
 
-          <!-- Clean Tooth Shape in right place (no overlap on letters) + White Arrow with Orange Border -->
           <svg class="prime-tooth-arrow-svg" viewBox="0 0 48 44" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M16 5 C12 2, 7 4, 7 9 C7 14, 10 18, 12 20 C13 21, 14.5 20, 15.5 17 C16.5 20, 18 21, 19 20 C21 18, 24 14, 24 9 C24 4, 19.5 2, 16 5 Z"
-              fill="#ffffff" stroke="#f26716" stroke-width="2" stroke-linejoin="round" />
+            <path d="M16 5 C12 2, 7 4, 7 9 C7 14, 10 18, 12 20 C13 21, 14.5 20, 15.5 17 C16.5 20, 18 21, 19 20 C21 18, 24 14, 24 9 C24 4, 19.5 2, 16 5 Z"
+                  fill="#ffffff" stroke="#f26716" stroke-width="2" stroke-linejoin="round" />
 
-            <path d="M24 10 C34 14, 35 26, 27 33 M23 30 L27 33.5 L31.5 30" fill="none" stroke="#f26716"
-              stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M24 10 C34 14, 35 26, 27 33 M23 30 L27 33.5 L31.5 30" fill="none" stroke="#ffffff"
-              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M24 10 C34 14, 35 26, 27 33 M23 30 L27 33.5 L31.5 30"
+                  fill="none" stroke="#f26716" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M24 10 C34 14, 35 26, 27 33 M23 30 L27 33.5 L31.5 30"
+                  fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
 
-          <!-- Exact Smile Curve with Pointed End Tips Matching logo_2.png from 'P' to 'e' -->
           <svg class="prime-smile-svg" viewBox="0 0 104 18" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 3 Q50 16 96 3 Q50 12.2 4 3 Z" fill="#f26716" />
             <path d="M2 1.5 Q7 2.8 13 6.2 Q7.5 5.2 2 1.5 Z" fill="#f26716" />
@@ -1716,8 +1684,7 @@
       </div>
     </a>
 
-    <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu"
-      onclick="toggleMobileNav()">☰</button>
+    <button type="button" class="nav-toggle" id="navToggleBtn" aria-label="Toggle Menu" onclick="toggleMobileNav()">☰</button>
 
     <nav id="mainNav">
       <ul>
@@ -1733,7 +1700,6 @@
 
   <!-- Home / Hero Auto-Slider Section -->
   <section id="home" style="padding: 0;">
-    <!-- Slide 1 -->
     <div class="slide active" style="background-image: url('clinic1.png');">
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -1743,7 +1709,6 @@
       </div>
     </div>
 
-    <!-- Slide 2 -->
     <div class="slide" style="background-image: url('clinic2.png');">
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -1753,7 +1718,6 @@
       </div>
     </div>
 
-    <!-- Slide 3 -->
     <div class="slide" style="background-image: url('clinic3.png');">
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -1770,7 +1734,7 @@
     </div>
   </section>
 
-  <!-- Services Section (All 13 Services from Leaflet with Larger Thumbnail Images + Quick Book) -->
+  <!-- Services Section -->
   <section id="services">
     <div class="section-title">
       <h2 class="stylish-section-heading">Our Dental Services</h2>
@@ -1911,8 +1875,7 @@
         <h3 class="doctor-name-stylish">Dr. Sumana Maity</h3>
         <div class="degree">BDS (RGUHS) | Consultant Oral &amp; Dental Surgeon</div>
         <div class="reg-badge">Reg. No: 9185A</div>
-        <p>At Prime Dental Clinic, Dr. Sumana Maity provides personalized dental care in a calm, clean, and welcoming
-          environment. Every treatment is explained clearly before starting so patients feel completely comfortable.</p>
+        <p>At Prime Dental Clinic, Dr. Sumana Maity provides personalized dental care in a calm, clean, and welcoming environment. Every treatment is explained clearly before starting so patients feel completely comfortable.</p>
         <ul>
           <li>Attached to <strong>Tamralipta Medical College &amp; Hospital</strong></li>
           <li>Treated with utmost care and personal attention</li>
@@ -1931,7 +1894,6 @@
     </div>
 
     <div class="location-layout">
-      <!-- Box 1: Light Soft Sky/Ice Address Card -->
       <div class="location-card">
         <div>
           <div class="location-header">
@@ -1952,8 +1914,12 @@
         </div>
 
         <div class="location-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=Mahishadal+Cinema+More+Geonkhali+Road+Beside+Das+Medical+Purba+Medinipur+721628"
-            target="_blank" rel="noopener noreferrer" class="btn-map">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Mahishadal+Cinema+More+Geonkhali+Road+Beside+Das+Medical+Purba+Medinipur+721628"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-map"
+          >
             🗺️ Get Google Maps Direction
           </a>
           <button type="button" class="btn-copy" onclick="copyClinicAddress(this)">
@@ -1962,7 +1928,6 @@
         </div>
       </div>
 
-      <!-- Box 2: Light Soft Mint Opening Hours Card -->
       <div class="hours-card">
         <div>
           <div class="hours-top">
@@ -1993,7 +1958,7 @@
     </div>
   </section>
 
-  <!-- Reviews Section (Light Background + Light Pastel Review Boxes + 4 Stylish Reviews + Many More) -->
+  <!-- Reviews Section -->
   <section id="reviews">
     <div class="section-title">
       <h2 class="stylish-section-heading">Patient Reviews</h2>
@@ -2002,8 +1967,7 @@
 
     <div class="reviews-grid">
       <div class="review-card">
-        <p class="review-quote-stylish">"Completely painless treatment and very caring doctor. Everything was explained
-          clearly before starting."</p>
+        <p class="review-quote-stylish">"Completely painless treatment and very caring doctor. Everything was explained clearly before starting."</p>
         <div class="review-author-stylish">
           <span>Swapan Samanta</span>
           <span class="review-stars">★★★★★</span>
@@ -2011,8 +1975,7 @@
       </div>
 
       <div class="review-card">
-        <p class="review-quote-stylish">"Clean, hygienic clinic with warm hospitality. My dental filling felt so
-          comfortable and smooth."</p>
+        <p class="review-quote-stylish">"Clean, hygienic clinic with warm hospitality. My dental filling felt so comfortable and smooth."</p>
         <div class="review-author-stylish">
           <span>Ankita Samanta</span>
           <span class="review-stars">★★★★★</span>
@@ -2020,8 +1983,7 @@
       </div>
 
       <div class="review-card">
-        <p class="review-quote-stylish">"Honest guidance, gentle hands, and affordable care. Truly a reliable dental
-          clinic in Mahishadal."</p>
+        <p class="review-quote-stylish">"Honest guidance, gentle hands, and affordable care. Truly a reliable dental clinic in Mahishadal."</p>
         <div class="review-author-stylish">
           <span>Rahul Jana</span>
           <span class="review-stars">★★★★★</span>
@@ -2029,8 +1991,7 @@
       </div>
 
       <div class="review-card">
-        <p class="review-quote-stylish">"Dr. Sumana Maity listens patiently and makes you feel completely at ease. Very
-          happy with the result."</p>
+        <p class="review-quote-stylish">"Dr. Sumana Maity listens patiently and makes you feel completely at ease. Very happy with the result."</p>
         <div class="review-author-stylish">
           <span>Sukriti Mondal</span>
           <span class="review-stars">★★★★★</span>
@@ -2047,23 +2008,25 @@
   <section id="appointment">
     <div class="section-title">
       <h2 class="stylish-section-heading">Book Appointment</h2>
-      <p>Schedule your visit with Dr. Sumana Maity (Reg. No: 9185A) &amp; download your single-page appointment copy.
-      </p>
+      <p>Schedule your visit with Dr. Sumana Maity (Reg. No: 9185A) &amp; download your single-page appointment copy.</p>
     </div>
 
     <div class="appointment-grid">
       <div class="appointment-info-box">
         <h3>Direct Booking &amp; Preferred Slots</h3>
-        <p>Pick a date from the calendar on the right and tap a timing slot below to fill Preferred Time automatically.
-        </p>
+        <p>Pick a date from the calendar on the right and tap a timing slot below to fill Preferred Time automatically.</p>
 
         <div class="direct-contact-row">
           <a href="tel:+919019356511" class="quick-call-btn">
             📞 Call: +91 9019356511
           </a>
-          <a id="directWhatsAppLink"
+          <a
+            id="directWhatsAppLink"
             href="https://wa.me/919019356511?text=Hello%20Prime%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment%20and%20request%20a%20callback."
-            target="_blank" rel="noopener noreferrer" class="quick-wa-btn">
+            target="_blank"
+            rel="noopener noreferrer"
+            class="quick-wa-btn"
+          >
             💬 WhatsApp Booking
           </a>
         </div>
@@ -2082,8 +2045,7 @@
         </div>
 
         <div class="slot-helper-note">
-          <strong>Note:</strong> Clinic is open Monday–Saturday. Sunday is closed—please pick a Monday to Saturday date
-          from the calendar.
+          <strong>Note:</strong> Clinic is open Monday–Saturday. Sunday is closed—please pick a Monday to Saturday date from the calendar.
         </div>
       </div>
 
@@ -2156,28 +2118,31 @@
 
         <div class="form-field">
           <label for="othersOptional">Others <span class="optional-tag">(Optional)</span></label>
-          <textarea id="othersOptional" rows="3"
-            placeholder="Any pain details, medical notes, or special requests (optional)"></textarea>
+          <textarea id="othersOptional" rows="3" placeholder="Any pain details, medical notes, or special requests (optional)"></textarea>
         </div>
 
         <button type="submit">Generate Appointment Copy &amp; Request Callback</button>
       </form>
     </div>
 
-    <!-- Premium Appointment Copy & Download PDF Box (Appears after filling & submitting form) -->
+    <!-- Premium Appointment Copy & Download PDF Box -->
     <div id="appointmentSlipWrapper" class="slip-wrapper" style="display: none;">
       <div class="slip-top-toolbar">
         <div>
           <div class="slip-ready-title">✨ Your Premium Appointment Copy is Ready</div>
-          <div class="slip-ready-sub">Callback request registered. Download a single-page PDF or send details on
-            WhatsApp.</div>
+          <div class="slip-ready-sub">Callback request registered. Download a single-page PDF or send details on WhatsApp.</div>
         </div>
         <div class="slip-action-btns">
           <button type="button" class="btn-download-pdf" onclick="downloadAppointmentPDF()">
             📄 Download Appointment PDF
           </button>
-          <a id="slipWhatsAppBtn" href="https://wa.me/919019356511" target="_blank" rel="noopener noreferrer"
-            class="btn-slip-whatsapp">
+          <a
+            id="slipWhatsAppBtn"
+            href="https://wa.me/919019356511"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-slip-whatsapp"
+          >
             💬 Send on WhatsApp
           </a>
           <button type="button" class="btn-new-booking" onclick="resetAppointmentSlip()">
@@ -2189,8 +2154,12 @@
       <div id="printableSlipSheet" class="premium-slip-sheet">
         <div class="slip-banner">
           <div class="slip-brand-box">
-            <img src="logo.png" alt="Prime Dental Clinic Logo" class="slip-logo-img"
-              onerror="this.style.display='none'; document.getElementById('slipLogoFallback').style.display='flex';" />
+            <img
+              src="logo.png"
+              alt="Prime Dental Clinic Logo"
+              class="slip-logo-img"
+              onerror="this.style.display='none'; document.getElementById('slipLogoFallback').style.display='flex';"
+            />
             <div id="slipLogoFallback" class="slip-logo-fallback">P</div>
             <div>
               <div class="slip-clinic-name">Prime Dental Clinic</div>
@@ -2223,8 +2192,7 @@
 
           <div class="slip-callback-banner">
             <div class="callback-desc">
-              📞 Request for Callback: <span id="slipCallbackText">Applied — Clinic team will call you shortly to
-                confirm your slot.</span>
+              📞 Request for Callback: <span id="slipCallbackText">Applied — Clinic team will call you shortly to confirm your slot.</span>
             </div>
             <span class="callback-status-pill">✓ REQUEST FOR CALLBACK APPLIED</span>
           </div>
@@ -2286,13 +2254,11 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand">Prime Dental Clinic</div>
-        <div class="footer-meta">Mahishadal Cinema More (Geonkhali Road), Beside Das Medical, Purba Medinipur, WB -
-          721628</div>
+        <div class="footer-meta">Mahishadal Cinema More (Geonkhali Road), Beside Das Medical, Purba Medinipur, WB - 721628</div>
       </div>
       <div class="footer-meta">
         <div><strong>Doctor:</strong> Dr. Sumana Maity, BDS (RGUHS) • Reg. No: 9185A</div>
-        <div><strong>Hours:</strong> Mon–Fri (4–8 PM), Sat (9 AM–1 PM &amp; 4–8 PM) • <strong>Phone:</strong> +91
-          9019356511</div>
+        <div><strong>Hours:</strong> Mon–Fri (4–8 PM), Sat (9 AM–1 PM &amp; 4–8 PM) • <strong>Phone:</strong> +91 9019356511</div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2300,7 +2266,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript for Auto Slider, Active Nav Link, Mobile Menu, Service Quick-Book, Live Hours, Address Copy, Slot Picker & Single-Page PDF Slip -->
   <script>
     let slideIndex = 0;
     const slides = document.querySelectorAll('.slide');
@@ -2324,7 +2289,6 @@
       showSlide(slideIndex + 1);
     }, 4500);
 
-    // Mobile hamburger menu toggle
     function toggleMobileNav() {
       const nav = document.getElementById('mainNav');
       if (nav) nav.classList.toggle('open');
@@ -2335,7 +2299,6 @@
       if (nav) nav.classList.remove('open');
     }
 
-    // Service card click -> select treatment & jump to appointment section
     function bookService(serviceName) {
       const selectEl = document.getElementById('treatmentNeeded');
       if (selectEl) {
@@ -2343,11 +2306,10 @@
       }
       const apptSection = document.getElementById('appointment');
       if (apptSection) {
-        apptSection.scrollIntoView({behavior: 'smooth', block: 'start'});
+        apptSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
-    // Highlight active header link while scrolling
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-link');
 
@@ -2368,21 +2330,18 @@
       });
     });
 
-    // Live Clinic Open/Closed status based on schedule
     function updateClinicStatus() {
       const badge = document.getElementById('clinicLiveStatus');
       if (!badge) return;
 
       const now = new Date();
-      const day = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const day = now.getDay();
       const mins = now.getHours() * 60 + now.getMinutes();
 
       let isOpen = false;
       if (day >= 1 && day <= 5) {
-        // Mon - Fri: 4:00 PM (960) to 8:00 PM (1200)
         isOpen = mins >= 960 && mins <= 1200;
       } else if (day === 6) {
-        // Sat: 9:00 AM (540) to 1:00 PM (780) OR 4:00 PM (960) to 8:00 PM (1200)
         isOpen = (mins >= 540 && mins <= 780) || (mins >= 960 && mins <= 1200);
       }
 
@@ -2396,7 +2355,6 @@
     }
     updateClinicStatus();
 
-    // Copy clinic address helper
     function copyClinicAddress(btn) {
       const text = document.getElementById('clinicAddressText').innerText.trim();
       navigator.clipboard.writeText(text).then(() => {
@@ -2408,7 +2366,6 @@
       });
     }
 
-    // Select preferred timing pill into Preferred Time input
     function selectSlot(pillEl, slotLabel) {
       document.querySelectorAll('.slot-pill').forEach(p => p.classList.remove('selected'));
       pillEl.classList.add('selected');
@@ -2418,7 +2375,6 @@
       }
     }
 
-    // Set minimum date on calendar input to today (local timezone)
     const dateInputEl = document.getElementById('appointmentDate');
     function getLocalTodayISO() {
       const now = new Date();
@@ -2519,7 +2475,7 @@
 
       const wrapper = document.getElementById('appointmentSlipWrapper');
       wrapper.style.display = 'block';
-      wrapper.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+      wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function downloadAppointmentPDF() {
@@ -2533,9 +2489,8 @@
 
     function resetAppointmentSlip() {
       document.getElementById('appointmentSlipWrapper').style.display = 'none';
-      document.getElementById('appointmentForm').scrollIntoView({behavior: 'smooth', block: 'start'});
+      document.getElementById('appointmentForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   </script>
 </body>
-
 </html>
